@@ -205,53 +205,57 @@ const SUB_FEATURES = [
 export function LandingPage() {
   return (
     <div className="min-h-screen bg-white">
-      {/* 移行のお知らせ。検索から来た人が最初に見る位置なので、
-          固定ヘッダーより上、ページの一番上に置く */}
-      <MigrationBanner variant="site" />
+      {/* 移行のお知らせとヘッダーを、ひとまとめにして固定する。
+          別々に sticky にすると、お知らせの高さ（文字数と画面幅で折り返しが
+          変わる）をヘッダーの top に書くことになり、文面を変えるたびにずれる。
+          外側の1枚で包めば、高さが変わっても勝手に追従する。 */}
+      <div className="sticky top-0 z-40">
+        {/* 検索から来た人が最初に見る位置。スクロールしても出したままにする */}
+        <MigrationBanner variant="site" />
 
-      {/* ヘッダー。スクロールしても入口が常に見えるよう固定する */}
-      <header className="sticky top-0 z-40 border-b border-gray-200/80 bg-white/85 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3">
-          <Link href="/" className="rounded-lg">
-            <Logo size="sm" themed={false} />
-          </Link>
-
-          <nav className="hidden flex-1 items-center gap-1 md:flex">
-            {[
-              { href: "#features", label: "機能" },
-              { href: "#audience", label: "使う人" },
-              { href: "#faq", label: "よくある質問" },
-            ].map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="rounded-lg px-3 py-1.5 text-sm text-gray-600 transition hover:bg-gray-100 hover:text-gray-900"
-              >
-                {l.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
-            {/* 受付を止めている間は出さない（lib/authGate.ts） */}
-            {AUTH_ENABLED && (
-              <Link
-                href="/teacher"
-                className="whitespace-nowrap rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
-              >
-                <span className="sm:hidden">教授の方</span>
-                <span className="hidden sm:inline">教授・指導者の方</span>
-              </Link>
-            )}
-            <Link
-              href="/app"
-              className="whitespace-nowrap rounded-lg bg-brand-500 px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-600"
-            >
-              使ってみる
+        <header className="border-b border-gray-200/80 bg-white/85 backdrop-blur">
+          <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3">
+            <Link href="/" className="rounded-lg">
+              <Logo size="sm" themed={false} />
             </Link>
+
+            <nav className="hidden flex-1 items-center gap-1 md:flex">
+              {[
+                { href: "#features", label: "機能" },
+                { href: "#audience", label: "使う人" },
+                { href: "#faq", label: "よくある質問" },
+              ].map((l) => (
+                <a
+                  key={l.href}
+                  href={l.href}
+                  className="rounded-lg px-3 py-1.5 text-sm text-gray-600 transition hover:bg-gray-100 hover:text-gray-900"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
+              {/* 受付を止めている間は出さない（lib/authGate.ts） */}
+              {AUTH_ENABLED && (
+                <Link
+                  href="/teacher"
+                  className="whitespace-nowrap rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+                >
+                  <span className="sm:hidden">教授の方</span>
+                  <span className="hidden sm:inline">教授・指導者の方</span>
+                </Link>
+              )}
+              <Link
+                href="/app"
+                className="whitespace-nowrap rounded-lg bg-brand-500 px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-600"
+              >
+                使ってみる
+              </Link>
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
+      </div>
 
       <main>
         {/* ヒーロー。見出しは左、説明は右に置く非対称の構成 */}
@@ -304,7 +308,7 @@ export function LandingPage() {
         </section>
 
         {/* 主要機能。1枚目を2列ぶんに広げて、単調な格子にしない */}
-        <section id="features" className="scroll-mt-16 px-5 pb-14">
+        <section id="features" className="scroll-mt-32 px-5 pb-14">
           <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {/* 1. カレンダー（ワイド） */}
             <article className="flex flex-col rounded-2xl border border-gray-200 bg-white p-5 sm:col-span-2">
@@ -443,7 +447,7 @@ export function LandingPage() {
         </section>
 
         {/* 立場別 */}
-        <section id="audience" className="scroll-mt-16 px-5 py-14">
+        <section id="audience" className="scroll-mt-32 px-5 py-14">
           <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2">
             <div className="rounded-2xl border border-gray-200 bg-white p-6">
               <div className="mb-4 flex items-center gap-2">
@@ -517,7 +521,7 @@ export function LandingPage() {
         {/* FAQ（構造化データと同じ内容を必ず画面にも出す） */}
         <section
           id="faq"
-          className="scroll-mt-16 border-t border-gray-200 bg-[#f8f9fb] px-5 py-14"
+          className="scroll-mt-32 border-t border-gray-200 bg-[#f8f9fb] px-5 py-14"
         >
           <div className="mx-auto max-w-6xl">
             <h2 className="text-2xl font-bold tracking-tight text-gray-900">

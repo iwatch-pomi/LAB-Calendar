@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Megaphone } from "lucide-react";
 import {
   MIGRATION_DETAIL,
-  MIGRATION_EXPORT_HINT,
+  MIGRATION_PLATFORMS,
   MIGRATION_SHORT,
 } from "@/lib/migration";
 import { PROFILE_PATH } from "@/lib/site";
@@ -12,6 +12,10 @@ import { PROFILE_PATH } from "@/lib/site";
  *
  * ・`site` … 公式サイト（/）の一番上に出す帯。未ログインの人も見る
  * ・`app`  … カレンダー画面の上に出すバナー。書き出しへの導線を添える
+ *
+ * どちらも常に見えている（site はヘッダーごと sticky、app は
+ * スクロールしない列の先頭）。文章を足すほど画面を圧迫するので、
+ * 「データを書き出せます」はボタンに言わせて本文からは外してある。
  *
  * 文面は lib/migration.ts に集約している。消すときはこの2箇所の呼び出しを
  * 外すだけでよい（コンポーネントは残しておける）。
@@ -24,6 +28,7 @@ export function MigrationBanner({ variant }: { variant: "site" | "app" }) {
           <Megaphone className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <span>
             <span className="font-semibold">{MIGRATION_SHORT}</span>{" "}
+            {MIGRATION_PLATFORMS}
             {MIGRATION_DETAIL}
           </span>
         </p>
@@ -37,8 +42,8 @@ export function MigrationBanner({ variant }: { variant: "site" | "app" }) {
         <Megaphone className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
         <span className="min-w-0">
           <span className="font-semibold">{MIGRATION_SHORT}</span>{" "}
+          {MIGRATION_PLATFORMS}
           {MIGRATION_DETAIL}
-          {MIGRATION_EXPORT_HINT}
         </span>
       </span>
       <Link
