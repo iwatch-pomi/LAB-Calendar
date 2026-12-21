@@ -25,6 +25,7 @@ import {
 } from "@/lib/queries";
 import { useMyShares, useSharedWithMe, useMyLabs } from "@/lib/sharedQueries";
 import { resolveTeacherView } from "@/lib/role";
+import { DataExportSection } from "./DataExportSection";
 import { BackHomeLink } from "./BackHomeLink";
 import { ThemeToggle } from "./ThemeToggle";
 import { useThemeAccountSync } from "./useThemeAccountSync";
@@ -840,6 +841,9 @@ export function ProfileView({
                 </div>
               </section>
             )}
+            {/* データの書き出し。移行や退会の前に必ず取り出せるようにしておく。
+                教授・指導者は自分のカレンダーを持たないので学生側だけに置く */}
+            <DataExportSection />
             </>
           )}
 
