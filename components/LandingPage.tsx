@@ -9,6 +9,7 @@ import {
   CONTACT_EMAIL,
 } from "@/lib/site";
 import { AUTH_ENABLED } from "@/lib/authGate";
+import { MigrationBanner } from "./MigrationBanner";
 import {
   Archive,
   ArrowRight,
@@ -204,6 +205,10 @@ const SUB_FEATURES = [
 export function LandingPage() {
   return (
     <div className="min-h-screen bg-white">
+      {/* 移行のお知らせ。検索から来た人が最初に見る位置なので、
+          固定ヘッダーより上、ページの一番上に置く */}
+      <MigrationBanner variant="site" />
+
       {/* ヘッダー。スクロールしても入口が常に見えるよう固定する */}
       <header className="sticky top-0 z-40 border-b border-gray-200/80 bg-white/85 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3">

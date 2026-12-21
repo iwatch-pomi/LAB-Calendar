@@ -37,6 +37,7 @@ import { LoginPromptModal } from "./LoginPromptModal";
 import { TutorialModal } from "./TutorialModal";
 import { AuthModal } from "./auth/AuthModal";
 import { GuestBanner, MigratedBanner } from "./GuestBanner";
+import { MigrationBanner } from "./MigrationBanner";
 import { guestStore } from "@/lib/guestStore";
 import { migrateGuestData } from "@/lib/guestMigration";
 import { shouldAutoOpenTutorial } from "@/lib/tutorial";
@@ -441,6 +442,8 @@ function CalendarAppInner({ userEmail }: { userEmail: string }) {
       </div>
 
       <div className="flex min-w-0 flex-1 flex-col">
+        {/* 移行のお知らせ。ゲストにもログイン後にも出す */}
+        <MigrationBanner variant="app" />
         {isGuest && <GuestBanner />}
         {/* 退会を予約している間の予告。予約が無ければ何も描画しない */}
         {!isGuest && <PendingDeletionBanner />}

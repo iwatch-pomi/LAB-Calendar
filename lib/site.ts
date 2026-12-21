@@ -34,6 +34,8 @@ export const TERMS_PATH = "/terms";
 export const PRIVACY_PATH = "/privacy";
 /** データの取り扱いガイドライン。規約より先に読んでほしいので別ページにしている */
 export const DATA_POLICY_PATH = "/data-policy";
+/** マイページ（データの書き出し・設定・退会） */
+export const PROFILE_PATH = "/profile";
 
 export const SITE_TITLE =
   "ラボカレ｜卒業研究のスケジュール管理アプリ（実験の予定・進捗共有）";
