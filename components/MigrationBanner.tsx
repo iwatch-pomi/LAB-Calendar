@@ -4,14 +4,15 @@ import {
   MIGRATION_DETAIL,
   MIGRATION_PLATFORMS,
   MIGRATION_SHORT,
+  NEW_APP_URL,
 } from "@/lib/migration";
 import { PROFILE_PATH } from "@/lib/site";
 
 /**
  * 新しいアプリへ移行することのお知らせ。
  *
- * ・`site` … 公式サイト（/）の一番上に出す帯。未ログインの人も見る
- * ・`app`  … カレンダー画面の上に出すバナー。書き出しへの導線を添える
+ * ・`site` … 公式サイト（/）の一番上に出す帯。未ログインの人も見る。新しいラボカレへのリンク付き
+ * ・`app`  … カレンダー画面の上に出すバナー。書き出しと新しいラボカレへの導線を添える
  *
  * どちらも常に見えている（site はヘッダーごと sticky、app は
  * スクロールしない列の先頭）。文章を足すほど画面を圧迫するので、
@@ -28,8 +29,14 @@ export function MigrationBanner({ variant }: { variant: "site" | "app" }) {
           <Megaphone className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
           <span>
             <span className="font-semibold">{MIGRATION_SHORT}</span>{" "}
-            {MIGRATION_PLATFORMS}
             {MIGRATION_DETAIL}
+            {MIGRATION_PLATFORMS}{" "}
+            <a
+              href={NEW_APP_URL}
+              className="font-semibold underline underline-offset-2 hover:text-amber-700"
+            >
+              新しいラボカレを開く
+            </a>
           </span>
         </p>
       </div>
@@ -42,17 +49,26 @@ export function MigrationBanner({ variant }: { variant: "site" | "app" }) {
         <Megaphone className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
         <span className="min-w-0">
           <span className="font-semibold">{MIGRATION_SHORT}</span>{" "}
-          {MIGRATION_PLATFORMS}
           {MIGRATION_DETAIL}
         </span>
       </span>
-      <Link
-        href={PROFILE_PATH}
-        className="flex shrink-0 items-center gap-1 rounded-lg border border-amber-300 bg-white px-3 py-1 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 dark:border-amber-500/30 dark:bg-transparent dark:text-amber-300 dark:hover:bg-amber-500/10"
-      >
-        データを書き出す
-        <ArrowRight className="h-3.5 w-3.5" />
-      </Link>
+      <span className="flex shrink-0 items-center gap-2">
+        <a
+          href={NEW_APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-xs font-semibold text-amber-900 underline underline-offset-2 hover:text-amber-700 dark:text-amber-300"
+        >
+          新しいラボカレ
+        </a>
+        <Link
+          href={PROFILE_PATH}
+          className="flex shrink-0 items-center gap-1 rounded-lg border border-amber-300 bg-white px-3 py-1 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 dark:border-amber-500/30 dark:bg-transparent dark:text-amber-300 dark:hover:bg-amber-500/10"
+        >
+          データを書き出す
+          <ArrowRight className="h-3.5 w-3.5" />
+        </Link>
+      </span>
     </div>
   );
 }

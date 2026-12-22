@@ -18,6 +18,7 @@ import {
   exportFilename,
   type ExportBundle,
 } from "@/lib/exportData";
+import { NEW_APP_URL, SHUTDOWN_LABEL } from "@/lib/migration";
 
 /**
  * 予定とデータの書き出し。
@@ -51,11 +52,20 @@ export function DataExportSection() {
     cultureMedia: cultureMediaQ.data ?? [],
   };
 
-  const loading =
-    experimentsQ.isLoading ||
-    tasksQ.isLoading ||
-    todosQ.isLoading ||
-    templatesQ.isLoading;
+  const queries = [
+    experimentsQ,
+    tasksQ,
+    todosQ,
+    templatesQ,
+    templateStepsQ,
+    equipmentQ,
+    dependenciesQ,
+    cultureMediaQ,
+  ];
+  // 引き継ぎに使うので、全部そろってから押せるようにする（途中で押すと
+  // テンプレートのステップや培地の記録が欠けた控えになる）
+  const loading = queries.some((q) => q.isLoading);
+  const failed = queries.some((q) => q.isError);
 
   /** Blob を作って <a download> を押させる。ここだけが副作用 */
   function save(text: string, filename: string, mime: string) {
@@ -100,15 +110,25 @@ export function DataExportSection() {
       </div>
 
       <p className="mb-3 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
-        登録した予定とデータを、いつでも手元に保存できます。
-        新しいアプリへの移行にもお使いいただけます。
+        このラボカレは{SHUTDOWN_LABEL}で終了します。
+        「すべて（.json）」を保存して、
+        <a
+          href={NEW_APP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-brand-600 underline underline-offset-2 dark:text-brand-400"
+        >
+          新しいラボカレ
+        </a>
+        の「設定 →
+        旧ラボカレから引き継ぐ」で取り込んでください（同じ画面で予定・ToDo・テンプレート・継代培養の記録を引き継げます）。
       </p>
 
       <div className="grid gap-2 sm:grid-cols-2">
         <button
           type="button"
           onClick={downloadIcs}
-          disabled={loading}
+          disabled={loading || failed}
           className="flex items-start gap-2.5 rounded-xl border border-gray-200 p-3 text-left transition hover:bg-gray-50 disabled:opacity-50 dark:border-gray-700 dark:hover:bg-gray-800"
         >
           <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" />
@@ -125,7 +145,7 @@ export function DataExportSection() {
         <button
           type="button"
           onClick={downloadJson}
-          disabled={loading}
+          disabled={loading || failed}
           className="flex items-start gap-2.5 rounded-xl border border-gray-200 p-3 text-left transition hover:bg-gray-50 disabled:opacity-50 dark:border-gray-700 dark:hover:bg-gray-800"
         >
           <FileJson className="mt-0.5 h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400" />
@@ -143,6 +163,12 @@ export function DataExportSection() {
       {loading && (
         <p className="mt-2 text-xs text-gray-400 dark:text-gray-500">
           読み込み中…
+        </p>
+      )}
+
+      {failed && (
+        <p className="mt-2 text-xs text-red-600 dark:text-red-400">
+          データを読み込めませんでした。ページを再読み込みしてから、もう一度お試しください。
         </p>
       )}
 
