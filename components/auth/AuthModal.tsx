@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { X } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { AuthForm } from "./AuthForm";
+import { SIGNUP_ENABLED } from "@/lib/authGate";
 
 /**
  * ログイン・新規登録をモーダルで行う。
@@ -32,7 +33,7 @@ export function AuthModal({ onClose }: { onClose: () => void }) {
           <div className="min-w-0">
             <Logo />
             <h2 className="mt-3 text-xl font-bold text-gray-800 dark:text-gray-100">
-              ログイン・新規登録
+              {SIGNUP_ENABLED ? "ログイン・新規登録" : "ログイン"}
             </h2>
             <p className="mt-1 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
               お試し中に作成した予定・ToDo はそのまま引き継がれます。

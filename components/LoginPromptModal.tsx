@@ -2,7 +2,7 @@
 
 import { Info, LogIn, X } from "lucide-react";
 import { useGuest } from "./GuestProvider";
-import { AUTH_ENABLED } from "@/lib/authGate";
+import { AUTH_ENABLED, SIGNUP_ENABLED } from "@/lib/authGate";
 
 /**
  * ゲスト（未ログイン）に「保存にはログインが必要」であることを伝えるモーダル。
@@ -80,7 +80,7 @@ export function LoginPromptModal({ onClose }: { onClose: () => void }) {
               className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-600"
             >
               <LogIn className="h-4 w-4" />
-              ログイン・新規登録
+              {SIGNUP_ENABLED ? "ログイン・新規登録" : "ログイン"}
             </button>
           )}
           <button

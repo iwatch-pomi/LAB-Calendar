@@ -10,6 +10,7 @@ import {
   AUTH_CLOSED_TITLE,
   AUTH_ENABLED,
   OAUTH_ENABLED,
+  SIGNUP_ENABLED,
 } from "@/lib/authGate";
 import {
   resolveNext,
@@ -213,6 +214,16 @@ function AuthFormInner() {
     setLoading("email");
     setMessage(null);
     if (mode === "signup") {
+      // 画面からは切り替えを消してあるが、ここでも止める。
+      // 止め忘れると、締め切ったはずのアカウントが作られてしまう。
+      if (!SIGNUP_ENABLED) {
+        setMessage({
+          type: "error",
+          text: "新しいアカウントの登録は締め切りました。",
+        });
+        setLoading(null);
+        return;
+      }
       // 確認メールのリンクも同じ戻り先を通るので、こちらでも預けておく
       rememberDest();
       const { data, error } = await supabase.auth.signUp({
@@ -400,18 +411,28 @@ function AuthFormInner() {
           </button>
         ) : (
           <>
-            {mode === "signin"
-              ? "アカウントがありませんか？"
-              : "既に登録済みですか？"}{" "}
-            <button
-              onClick={() => {
-                setMode(mode === "signin" ? "signup" : "signin");
-                setMessage(null);
-              }}
-              className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
-            >
-              {mode === "signin" ? "新規登録" : "ログイン"}
-            </button>
+            {/* 新規登録を締め切っている間は切り替えを出さない（lib/authGate.ts）。
+                旧ラボカレは終了するので、これから登録する人は増やさない。 */}
+            {SIGNUP_ENABLED ? (
+              <>
+                {mode === "signin"
+                  ? "アカウントがありませんか？"
+                  : "既に登録済みですか？"}{" "}
+                <button
+                  onClick={() => {
+                    setMode(mode === "signin" ? "signup" : "signin");
+                    setMessage(null);
+                  }}
+                  className="font-semibold text-brand-600 hover:underline dark:text-brand-400"
+                >
+                  {mode === "signin" ? "新規登録" : "ログイン"}
+                </button>
+              </>
+            ) : (
+              <span className="text-gray-400 dark:text-gray-500">
+                新しいアカウントの登録は締め切りました。
+              </span>
+            )}
           </>
         )}
       </p>

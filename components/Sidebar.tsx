@@ -23,7 +23,7 @@ import {
 import { useCreateEmptyExperiment } from "@/lib/mutations";
 import { TOUR_ANCHORS, tourAttr } from "@/lib/tourAnchors";
 import { useGuest } from "./GuestProvider";
-import { AUTH_ENABLED } from "@/lib/authGate";
+import { AUTH_ENABLED, SIGNUP_ENABLED } from "@/lib/authGate";
 import { fmtTime, jstInputToISO, isoToJstInput, nowMs } from "@/lib/calendar";
 import {
   Plus,
@@ -252,7 +252,7 @@ export function Sidebar({
             className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-brand-500 px-3 py-2 text-sm font-semibold text-white transition hover:bg-brand-600"
           >
             <LogIn className="h-4 w-4" />
-            ログイン・新規登録
+            {SIGNUP_ENABLED ? "ログイン・新規登録" : "ログイン"}
           </button>
         </div>
       )}

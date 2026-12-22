@@ -49,7 +49,10 @@ export function ShutdownNotice() {
         </h3>
         <ol className="mt-2 list-decimal space-y-1.5 pl-5">
           <li>
-            旧ラボカレにサインインし、「マイページ」の「データの書き出し」で
+            <a href="/login" className={link}>
+              旧ラボカレにサインイン
+            </a>
+            し、「マイページ」の「データの書き出し」で
             <strong className="font-bold">すべて（.json）</strong>
             を保存してください。
           </li>
@@ -64,6 +67,9 @@ export function ShutdownNotice() {
         </ol>
         <p className="mt-2">
           予定・ToDo・テンプレート・継代培養の記録を、そのまま引き継げます。
+        </p>
+        <p className="mt-2 text-amber-900">
+          旧ラボカレの新規登録は締め切りました。これから使われる方は、新しいラボカレをご利用ください。
         </p>
 
         <h3 className="mt-5 font-bold text-amber-900">ご注意</h3>

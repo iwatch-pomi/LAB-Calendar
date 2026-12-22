@@ -8,7 +8,6 @@ import {
   DATA_POLICY_PATH,
   CONTACT_EMAIL,
 } from "@/lib/site";
-import { AUTH_ENABLED } from "@/lib/authGate";
 import { ShutdownNotice } from "./ShutdownNotice";
 import {
   Archive,
@@ -18,9 +17,7 @@ import {
   GraduationCap,
   LayoutTemplate,
   ListChecks,
-  Share2,
   Sprout,
-  Users,
 } from "lucide-react";
 
 /* ------------------------------------------------------------------ *
@@ -139,39 +136,6 @@ function TemplateMock() {
   );
 }
 
-/** 共有相手の一覧のミニチュア */
-function ShareMock() {
-  const people = [
-    { initial: "田", name: "田中 教授", cls: "bg-brand-500" },
-    { initial: "佐", name: "佐藤 先輩", cls: "bg-violet-500" },
-    { initial: "鈴", name: "鈴木 さん", cls: "bg-amber-500" },
-  ];
-  return (
-    <div aria-hidden className="space-y-1.5">
-      {people.map((p, i) => (
-        <div
-          key={p.name}
-          className={`flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-2 py-1.5 ${
-            i === 2 ? "opacity-50" : ""
-          }`}
-        >
-          <span
-            className={`grid h-5 w-5 shrink-0 place-items-center rounded-full text-[9px] font-bold text-white ${p.cls}`}
-          >
-            {p.initial}
-          </span>
-          <span className="min-w-0 flex-1 truncate text-[11px] text-gray-700">
-            {p.name}
-          </span>
-          <span className="shrink-0 rounded border border-gray-200 px-1.5 py-0.5 text-[9px] font-medium text-gray-500">
-            閲覧のみ
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 /** 2段目の小さいカード */
 const SUB_FEATURES = [
   {
@@ -239,16 +203,6 @@ export function LandingPage() {
             </nav>
 
             <div className="ml-auto flex shrink-0 items-center gap-2 md:ml-0">
-              {/* 受付を止めている間は出さない（lib/authGate.ts） */}
-              {AUTH_ENABLED && (
-                <Link
-                  href="/teacher"
-                  className="whitespace-nowrap rounded-lg border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
-                >
-                  <span className="sm:hidden">教授の方</span>
-                  <span className="hidden sm:inline">教授・指導者の方</span>
-                </Link>
-              )}
               <Link
                 href="/app"
                 className="whitespace-nowrap rounded-lg bg-brand-500 px-3.5 py-1.5 text-sm font-semibold text-white transition hover:bg-brand-600"
@@ -280,15 +234,6 @@ export function LandingPage() {
                     登録なしで試す
                     <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
                   </Link>
-                  {/* 受付を止めている間は出さない（lib/authGate.ts） */}
-                  {AUTH_ENABLED && (
-                    <Link
-                      href="/teacher"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
-                    >
-                      教授・指導者の方
-                    </Link>
-                  )}
                 </div>
               </div>
 
@@ -298,8 +243,7 @@ export function LandingPage() {
                   は、卒業研究のスケジュール管理に特化したカレンダーです。
                 </p>
                 <p className="mt-3 text-base leading-relaxed text-gray-600 sm:text-lg">
-                  実験テンプレートからの一括登録、ToDo、継代培養の記録、
-                  そして教授や先輩への進捗共有まで。
+                  実験テンプレートからの一括登録、ToDo、継代培養の記録まで。
                 </p>
                 <p className="mt-5 text-sm text-gray-500">
                   すべて
@@ -365,26 +309,6 @@ export function LandingPage() {
               </p>
               <div className="mt-5">
                 <TemplateMock />
-              </div>
-            </article>
-
-            {/* 3. 共有 */}
-            <article className="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white p-5">
-              <div className="mb-2 flex items-center gap-2">
-                <Share2 className="h-4 w-4 text-gray-500" />
-                <h2 className="text-base font-bold text-gray-900">
-                  共有と研究室
-                </h2>
-              </div>
-              <p className="text-sm leading-relaxed text-gray-600">
-                教授・先輩に共有して進捗を報告できます。相手は
-                <strong className="font-semibold text-gray-900">
-                  閲覧とコメントのみ
-                </strong>
-                で、予定は書き換わりません。
-              </p>
-              <div className="mt-5">
-                <ShareMock />
               </div>
             </article>
 
@@ -455,7 +379,9 @@ export function LandingPage() {
 
         {/* 立場別 */}
         <section id="audience" className="scroll-mt-32 px-5 py-14">
-          <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2">
+          {/* 教授・指導者向けのカードは削除した。残りは1枚なので
+              2列のままだと片側が空く。中央に1枚で置く。 */}
+          <div className="mx-auto max-w-2xl">
             <div className="rounded-2xl border border-gray-200 bg-white p-6">
               <div className="mb-4 flex items-center gap-2">
                 <GraduationCap className="h-5 w-5 text-brand-600" />
@@ -466,7 +392,6 @@ export function LandingPage() {
                   "テンプレートから実験の予定を一括で登録",
                   "実験ごとに色分けしたカレンダーで並行管理",
                   "ToDoと合わせて細かい作業まで一元管理",
-                  "教授・先輩に共有して、報告の手間を減らす",
                 ].map((t) => (
                   <li key={t} className="flex gap-2.5 text-sm text-gray-600">
                     <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
@@ -481,46 +406,6 @@ export function LandingPage() {
                 <CalendarDays className="h-4 w-4" />
                 カレンダーを試す
               </Link>
-            </div>
-
-            <div className="rounded-2xl border border-gray-200 bg-white p-6">
-              <div className="mb-4 flex items-center gap-2">
-                <Users className="h-5 w-5 text-brand-600" />
-                <h2 className="text-lg font-bold text-gray-900">
-                  教授・指導者の方へ
-                </h2>
-              </div>
-              <ul className="space-y-2.5">
-                {[
-                  "自分でカレンダーを作る必要はありません",
-                  "共有された学生の予定を一覧からすぐ開ける",
-                  "研究室を作れば、参加コードを配るだけ",
-                  "閲覧とコメントのみ。学生の予定は書き換わりません",
-                ].map((t) => (
-                  <li key={t} className="flex gap-2.5 text-sm text-gray-600">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />
-                    {t}
-                  </li>
-                ))}
-              </ul>
-              {/* 受付を止めている間は入口を出さない（lib/authGate.ts）。
-                  隣の学生向けカードにはボタンがあるので、ここだけ空にすると
-                  壊れて見える。理由を一行置いて埋める。 */}
-              {AUTH_ENABLED ? (
-                <Link
-                  href="/teacher"
-                  className="mt-6 flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
-                >
-                  <Users className="h-4 w-4" />
-                  管理画面へ
-                </Link>
-              ) : (
-                <p className="mt-6 rounded-lg bg-gray-50 px-4 py-2.5 text-center text-xs leading-relaxed text-gray-500">
-                  ただいま、アカウントの受付を停止しています。
-                  <br />
-                  再開まで今しばらくお待ちください。
-                </p>
-              )}
             </div>
           </div>
         </section>
@@ -568,15 +453,6 @@ export function LandingPage() {
                 登録なしで試す
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </Link>
-              {/* 受付を止めている間は出さない（lib/authGate.ts） */}
-              {AUTH_ENABLED && (
-                <Link
-                  href="/teacher"
-                  className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
-                >
-                  教授・指導者の方はこちら
-                </Link>
-              )}
             </div>
           </div>
         </section>
