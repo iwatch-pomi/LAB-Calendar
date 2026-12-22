@@ -9,7 +9,7 @@ import {
   CONTACT_EMAIL,
 } from "@/lib/site";
 import { AUTH_ENABLED } from "@/lib/authGate";
-import { MigrationBanner } from "./MigrationBanner";
+import { ShutdownNotice } from "./ShutdownNotice";
 import {
   Archive,
   ArrowRight,
@@ -205,14 +205,11 @@ const SUB_FEATURES = [
 export function LandingPage() {
   return (
     <div className="min-h-screen bg-white">
-      {/* 移行のお知らせとヘッダーを、ひとまとめにして固定する。
-          別々に sticky にすると、お知らせの高さ（文字数と画面幅で折り返しが
-          変わる）をヘッダーの top に書くことになり、文面を変えるたびにずれる。
-          外側の1枚で包めば、高さが変わっても勝手に追従する。 */}
-      <div className="sticky top-0 z-40">
-        {/* 検索から来た人が最初に見る位置。スクロールしても出したままにする */}
-        <MigrationBanner variant="site" />
+      {/* 旧版終了のお知らせの全文。検索や SNS から来た人が最初に読む位置。
+          長いので固定せず、ヘッダーの「終了のお知らせ」からいつでも戻れる */}
+      <ShutdownNotice />
 
+      <div className="sticky top-0 z-40">
         <header className="border-b border-gray-200/80 bg-white/85 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center gap-6 px-5 py-3">
             <Link href="/" className="rounded-lg">
@@ -220,6 +217,12 @@ export function LandingPage() {
             </Link>
 
             <nav className="hidden flex-1 items-center gap-1 md:flex">
+              <a
+                href="#notice"
+                className="rounded-lg px-3 py-1.5 text-sm font-semibold text-amber-700 transition hover:bg-amber-50"
+              >
+                終了のお知らせ
+              </a>
               {[
                 { href: "#features", label: "機能" },
                 { href: "#audience", label: "使う人" },
@@ -299,7 +302,8 @@ export function LandingPage() {
                   そして教授や先輩への進捗共有まで。
                 </p>
                 <p className="mt-5 text-sm text-gray-500">
-                  すべて<strong className="font-semibold text-gray-700">無料</strong>
+                  すべて
+                  <strong className="font-semibold text-gray-700">無料</strong>
                   です。学生の方は登録しなくてもそのまま試せます。
                 </p>
               </div>
@@ -319,7 +323,10 @@ export function LandingPage() {
                 </h2>
               </div>
               <p className="text-sm leading-relaxed text-gray-600">
-                複数の実験を<strong className="font-semibold text-gray-900">並行して</strong>
+                複数の実験を
+                <strong className="font-semibold text-gray-900">
+                  並行して
+                </strong>
                 進めても、実験ごとに色を分けて管理できます。
                 何日にもまたがる工程も、そのままの長さで置けます。
               </p>

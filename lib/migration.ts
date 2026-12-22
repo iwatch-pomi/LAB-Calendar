@@ -24,10 +24,13 @@ export const NEW_APP_URL = "https://labcale.web.app";
 const [y, m, d] = SHUTDOWN_DATE.split("-").map(Number);
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 
-/** 画面に出す終了日（例：2027年1月15日（金）） */
+/** 画面に出す終了日（例：2027年1月31日（日）） */
 export const SHUTDOWN_LABEL = `${y}年${m}月${d}日（${
   WEEKDAYS[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]
 }）`;
+
+/** 旧ラボカレのデータを消す期限（公式サイトのお知らせ・メールに出す） */
+export const DATA_DELETION_LABEL = "2027年2月28日";
 
 /** 見出しにあたる一文 */
 export const MIGRATION_SHORT = `このラボカレは${SHUTDOWN_LABEL}で終了し、新しいラボカレへ移ります。`;
