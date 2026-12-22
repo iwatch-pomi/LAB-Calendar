@@ -78,6 +78,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { ThemeRoot } from "./ThemeRoot";
+import { TEACHER_ENABLED } from "@/lib/authGate";
 import {
   CONTACT_EMAIL,
   DATA_POLICY_PATH,
@@ -186,7 +187,10 @@ export function ProfileView({
   const equipment = equipmentQ.data ?? [];
   const features = settingsQ.data ?? {};
   const weekStartDay: 0 | 1 = features.week_start_day === 0 ? 0 : 1;
-  const isTeacherView = resolveTeacherView(roleQ.data, initialIsTeacher);
+  // 管理画面を閉じている間は学生の画面を出す（lib/authGate.ts）。
+  // こうしないと、教授は「データの書き出し」に辿り着けない。
+  const isTeacherView =
+    TEACHER_ENABLED && resolveTeacherView(roleQ.data, initialIsTeacher);
   const workStart =
     typeof features.work_start_hour === "number"
       ? features.work_start_hour
@@ -411,7 +415,10 @@ export function ProfileView({
             </section>
           )}
 
-          {/* 利用形態（学生 / 教授） */}
+          {/* 利用形態（学生 / 教授）。管理画面を閉じている間は出さない
+              （lib/authGate.ts）。押しても画面が変わらず、切り替わったように
+              見えて何も起きないトグルになってしまうため。 */}
+          {TEACHER_ENABLED && (
           <section className="mb-6 rounded-2xl border border-gray-200 bg-white p-4 dark:bg-gray-900 dark:border-gray-800">
             <div className="mb-3 flex items-center gap-1.5">
               <UserCog className="h-4 w-4 text-gray-400 dark:text-gray-500" />
@@ -463,6 +470,7 @@ export function ProfileView({
               </Link>
             )}
           </section>
+          )}
 
           {/* 表示テーマ。カレンダー固有の設定ではなくアプリ全体の見た目なので、
               教授・指導者にも出す（教授はこの画面が唯一の設定画面になる）。 */}

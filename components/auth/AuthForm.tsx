@@ -11,6 +11,7 @@ import {
   AUTH_ENABLED,
   OAUTH_ENABLED,
   SIGNUP_ENABLED,
+  TEACHER_ENABLED,
 } from "@/lib/authGate";
 import {
   resolveNext,
@@ -61,7 +62,7 @@ async function landingFor(
       .from("user_settings")
       .select("role")
       .maybeSingle();
-    return destForRole(dest, data?.role === "teacher");
+    return destForRole(dest, TEACHER_ENABLED && data?.role === "teacher");
   } catch {
     return dest;
   }

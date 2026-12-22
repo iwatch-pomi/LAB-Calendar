@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { FeatureFlags, UserRole } from "@/lib/types";
 import { isTeacher } from "@/lib/role";
+import { TEACHER_ENABLED } from "@/lib/authGate";
 
 /**
  * サーバー側で user_settings.features を読む。
@@ -49,6 +50,8 @@ export async function isTeacherServer(
   supabase: SupabaseClient,
   userId: string,
 ): Promise<boolean> {
+  // 管理画面を閉じている間は、全員を学生として扱う（lib/authGate.ts）
+  if (!TEACHER_ENABLED) return false;
   try {
     return isTeacher(await getServerRole(supabase, userId));
   } catch {

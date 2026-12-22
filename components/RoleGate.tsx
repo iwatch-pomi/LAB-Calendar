@@ -6,6 +6,7 @@ import { useGuest } from "./GuestProvider";
 import { useSettings, useUpdateFeatures, useUpdateRole } from "@/lib/queries";
 import { shouldAskRole } from "@/lib/role";
 import { TEACHER_HOME, DEFAULT_AFTER_LOGIN } from "@/lib/authRedirect";
+import { TEACHER_ENABLED } from "@/lib/authGate";
 import { RoleChoiceModal } from "./RoleChoiceModal";
 
 /**
@@ -22,7 +23,9 @@ export function RoleGate() {
   const updateRole = useUpdateRole();
   const [dismissed, setDismissed] = useState(false);
 
+  // 管理画面を閉じている間は聞く意味がない（選べるのは学生だけ）
   const ask =
+    TEACHER_ENABLED &&
     !dismissed &&
     shouldAskRole({
       isGuest,

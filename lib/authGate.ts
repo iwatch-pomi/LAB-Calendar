@@ -41,6 +41,19 @@ export const AUTH_ENABLED = true;
 export const SIGNUP_ENABLED = false;
 
 /**
+ * 教授・指導者向けの管理画面（/teacher）を開けておくか。
+ *
+ * false にすると、/teacher は終了の案内だけを出し、役割の判定を一律「学生」に倒す。
+ * 判定を倒すのが要点で、ここを忘れると教授アカウントが詰む：/app は教授を
+ * /teacher へ転送する作りなので、/teacher を閉じただけだと往復して
+ * カレンダーにもマイページにも辿り着けず、データを書き出せなくなる。
+ *
+ * 学生に倒れた教授は空のカレンダーが見えるだけで、マイページから書き出せる。
+ * 誤判定の向きとしてこちらが安全（lib/supabase/serverFlags.ts のコメントも参照）。
+ */
+export const TEACHER_ENABLED = false;
+
+/**
  * ログイン画面に出す外部サービスのボタン。
  *
  * AUTH_ENABLED が true のときだけ意味を持つ。片方だけ出すこともできる
