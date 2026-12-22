@@ -16,7 +16,7 @@
  */
 
 /** 終了日（この日の終わりまで使える）。変えるときはここだけ直す */
-export const SHUTDOWN_DATE = "2027-01-15";
+export const SHUTDOWN_DATE = "2027-01-31";
 
 /** 新しいラボカレ（Web 版）。終了後は labcale.com もこちらに切り替える */
 export const NEW_APP_URL = "https://labcale.web.app";
@@ -38,4 +38,4 @@ export const MIGRATION_DETAIL =
 
 /** 新しいラボカレがどこにあるか */
 export const MIGRATION_PLATFORMS =
-  "新しいラボカレは Web 版をすでに公開中、iPhone版・Android版も順次公開します。";
+  "新しいラボカレは Web 版を公開中です（iPhone版・Android版は準備中）。";
