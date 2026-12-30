@@ -169,8 +169,8 @@ const SUB_FEATURES = [
 export function LandingPage() {
   return (
     <div className="min-h-screen bg-white">
-      {/* 旧版終了のお知らせの全文。検索や SNS から来た人が最初に読む位置。
-          長いので固定せず、ヘッダーの「終了のお知らせ」からいつでも戻れる */}
+      {/* 今も使えることと、新しいラボカレへの引き継ぎのお知らせ。検索や SNS から
+          来た人が最初に読む位置。固定せず、ヘッダーの「お知らせ」からいつでも戻れる */}
       <ShutdownNotice />
 
       <div className="sticky top-0 z-40">
@@ -183,9 +183,9 @@ export function LandingPage() {
             <nav className="hidden flex-1 items-center gap-1 md:flex">
               <a
                 href="#notice"
-                className="rounded-lg px-3 py-1.5 text-sm font-semibold text-amber-700 transition hover:bg-amber-50"
+                className="rounded-lg px-3 py-1.5 text-sm font-semibold text-brand-700 transition hover:bg-brand-50"
               >
-                終了のお知らせ
+                お知らせ
               </a>
               {[
                 { href: "#features", label: "機能" },
