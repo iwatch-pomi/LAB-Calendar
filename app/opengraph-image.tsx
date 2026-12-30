@@ -4,11 +4,15 @@ import { SITE_NAME } from "@/lib/site";
 // SNS やチャットに貼られたときのカード画像。
 // public/ に画像を置かずに済むよう next/og で生成する。
 export const runtime = "edge";
-export const alt = "ラボカレ｜卒業研究のスケジュール管理アプリ";
+export const alt = "ラボカレ｜研究室のスケジュール管理アプリ";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function Image() {
+export default async function Image() {
+  // 新しいラボカレのロゴ（公式サイトは新しいほうの紹介なので、「研」のロゴは使わない）
+  const logo = await fetch(new URL("./og-logo.png", import.meta.url)).then(
+    (r) => r.arrayBuffer(),
+  );
   return new ImageResponse(
     (
       <div
@@ -19,27 +23,19 @@ export default function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#f6f8fa",
+          background: "#ffffff",
           padding: 80,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <div
-            style={{
-              width: 96,
-              height: 96,
-              borderRadius: 24,
-              background: "#1aa079",
-              color: "#fff",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 56,
-              fontWeight: 700,
-            }}
-          >
-            研
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            // satori は ArrayBuffer をそのまま受け取れる（型だけ string なので合わせる）
+            src={logo as unknown as string}
+            alt=""
+            width={96}
+            height={96}
+          />
           <div style={{ fontSize: 72, fontWeight: 700, color: "#1f2937" }}>
             {SITE_NAME}
           </div>
@@ -53,7 +49,7 @@ export default function Image() {
             textAlign: "center",
           }}
         >
-          卒業研究のスケジュール管理アプリ
+          実験が押しても、すぐ立て直せる。
         </div>
         <div
           style={{
@@ -63,7 +59,7 @@ export default function Image() {
             textAlign: "center",
           }}
         >
-          実験テンプレートから予定を一括登録。進捗の共有も。
+          研究室で過ごす学生・研究者のためのスケジュールアプリ
         </div>
       </div>
     ),

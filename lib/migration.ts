@@ -23,6 +23,10 @@ export const SHUTDOWN_DATE = "2027-01-31";
 /** 新しいラボカレ（Web 版）。終了後は labcale.com もこちらに切り替える */
 export const NEW_APP_URL = "https://labcale.web.app";
 
+/** 新しいラボカレの利用規約・プライバシーポリシー（旧ラボカレの /terms・/privacy とは別） */
+export const NEW_APP_TERMS_URL = "https://about.labcale.com/terms.html";
+export const NEW_APP_PRIVACY_URL = "https://about.labcale.com/privacy.html";
+
 const [y, m, d] = SHUTDOWN_DATE.split("-").map(Number);
 const WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
 
