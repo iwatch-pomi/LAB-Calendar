@@ -47,4 +47,4 @@ export const MIGRATION_DETAIL =
 
 /** 新しいラボカレがどこにあるか */
 export const MIGRATION_PLATFORMS =
-  "新しいラボカレは Web 版を公開中です（iPhone版・Android版は準備中）。";
+  "新しいラボカレは Web 版を公開中です。Android は「ホーム画面に追加」すると、アプリのように使えます（iPhone版は準備中）。";

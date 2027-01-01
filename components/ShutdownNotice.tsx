@@ -120,7 +120,10 @@ export function ShutdownNotice() {
                 Web 版：公開中（{SHUTDOWN_LABEL}のあとは labcale.com
                 でも開けるようにします）
               </li>
-              <li>iPhone 版・Android 版：準備中</li>
+              <li>
+                Android：Web 版を Chrome で開き、「ホーム画面に追加」すると、アプリのように使えます
+              </li>
+              <li>iPhone 版：準備中</li>
             </ul>
           </details>
         </div>
